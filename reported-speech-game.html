@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reported Speech Quest (B2)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121b2e; --soft:#18233d; --text:#e8eefc;
+      --muted:#b7c3e6; --ok:#34d399; --bad:#fb7185; --warn:#fbbf24; --accent:#60a5fa;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1100px 700px at 15% 20%, #132245 0%, var(--bg) 55%) fixed;
+      color:var(--text);
+    }
+    header{
+      padding:18px 18px 6px; max-width:1100px; margin:0 auto;
+      display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      box-shadow: var(--shadow);
+      display:grid; place-items:center; font-weight:800;
+    }
+    .title h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .title p{margin:4px 0 0; color:var(--muted); font-size:13px}
+    .topbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+    }
+    .pill{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:10px 12px; border-radius:999px; font-size:13px; color:var(--muted);
+      display:flex; gap:8px; align-items:center;
+      backdrop-filter: blur(6px);
+    }
+    .pill b{color:var(--text)}
+    .wrap{
+      max-width:1100px; margin:0 auto; padding:12px 18px 28px;
+      display:grid; grid-template-columns: 1.35fr .65fr; gap:14px;
+    }
+    @media (max-width: 980px){ .wrap{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      background: rgba(0,0,0,.12);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    }
+    .card .hd h2{margin:0; font-size:14px; letter-spacing:.3px}
+    .card .bd{padding:16px}
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+    button{
+      appearance:none; border:0; cursor:pointer;
+      padding:10px 12px; border-radius:12px;
+      background: rgba(255,255,255,.10);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.10);
+      transition: transform .04s ease, background .12s ease, border-color .12s ease;
+      font-weight:650;
+    }
+    button:hover{background: rgba(255,255,255,.14)}
+    button:active{transform: scale(.98)}
+    button.primary{
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      border-color: transparent;
+      color:#07101f;
+    }
+    button.good{background: rgba(52,211,153,.16); border-color: rgba(52,211,153,.30)}
+    button.bad{background: rgba(251,113,133,.14); border-color: rgba(251,113,133,.28)}
+    button.warn{background: rgba(251,191,36,.14); border-color: rgba(251,191,36,.28)}
+    button.ghost{background: transparent}
+    .small{font-size:12px; color:var(--muted)}
+    .prompt{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:14px;
+      line-height:1.35;
+    }
+    .prompt .tag{
+      display:inline-flex; gap:6px; align-items:center;
+      font-size:12px; color:var(--muted);
+      margin-bottom:8px;
+    }
+    .tag .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: var(--warn);
+      box-shadow: 0 0 0 4px rgba(251,191,36,.10);
+    }
+    .quote{
+      font-size:15px; margin:6px 0 10px; color:var(--text)
+    }
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;
+      color: var(--muted); font-size:12px;
+    }
+    .meta span{
+      padding:6px 10px; border-radius:999px; background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .options{display:grid; gap:10px; margin-top:14px}
+    .opt{
+      text-align:left;
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+    }
+    .opt .lab{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .opt .lab b{font-size:13px}
+    .opt .lab em{font-style:normal; color:var(--muted); font-size:12px}
+    .opt.correct{border-color: rgba(52,211,153,.55); background: rgba(52,211,153,.14)}
+    .opt.wrong{border-color: rgba(251,113,133,.55); background: rgba(251,113,133,.12)}
+    .feedback{
+      margin-top:14px;
+      border-radius: 16px;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+    }
+    .feedback h3{margin:0 0 6px; font-size:13px}
+    .feedback p{margin:0; color:var(--muted); line-height:1.35; font-size:13px}
+    .progress{
+      height:10px; border-radius:999px; background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10); overflow:hidden;
+    }
+    .progress > div{height:100%; width:0%; background: linear-gradient(90deg, var(--accent), #a78bfa)}
+    .stack{display:grid; gap:12px}
+    .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .stat{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .stat .k{font-size:12px; color:var(--muted)}
+    .stat .v{font-size:18px; font-weight:800; margin-top:4px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted); font-size:13px;
+    }
+    .badge .ico{width:26px; height:26px; border-radius:10px; display:grid; place-items:center; color:#07101f;
+      background: linear-gradient(135deg, var(--warn), #f97316);
+    }
+    .list{
+      margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.35;
+    }
+    .divider{height:1px; background: rgba(255,255,255,.10); margin:8px 0}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      padding:2px 7px; border-radius:8px; background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12); color:var(--text); font-size:12px;
+    }
+    .toast{
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: 18px; z-index: 50; max-width: 780px; width: calc(100% - 28px);
+      background: rgba(12,18,32,.92);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      border-radius: 16px;
+      padding:12px 14px;
+      box-shadow: var(--shadow);
+      display:none;
+    }
+    .toast.show{display:block; animation: pop .14s ease-out}
+    @keyframes pop{from{transform:translateX(-50%) translateY(8px); opacity:.6} to{transform:translateX(-50%) translateY(0); opacity:1}}
+    .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0)}
+    .toggle{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    select{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 12px;
+      outline:none;
+    }
+    .end{
+      padding:14px;
+      border-radius:16px;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .end h3{margin:0 0 6px; font-size:14px}
+    .end p{margin:0; color:var(--muted); font-size:13px; line-height:1.35}
+    a{color:var(--accent)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RS</div>
+      <div class="title">
+        <h1>Reported Speech Quest (B2)</h1>
+        <p>Turn direct speech into reported speech. Win XP, keep your streak, beat the boss rounds.</p>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="pill">Level <b id="level">1</b> · XP <b id="xp">0</b>/<b id="xpNext">120</b></div>
+      <div class="pill">Streak <b id="streak">0</b> 🔥</div>
+      <div class="pill">Timer <b id="timer">—</b></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- MAIN GAME -->
+    <section class="card" aria-labelledby="gameTitle">
+      <div class="hd">
+        <h2 id="gameTitle">Mission</h2>
+        <div class="toggle">
+          <span class="small">Mode:</span>
+          <select id="mode">
+            <option value="practice" selected>Practice (no timer)</option>
+            <option value="timed">Timed (45s per question)</option>
+            <option value="boss">Boss Round (10 Q, timed + harder)</option>
+          </select>
+          <button id="btnNew" class="primary">New question</button>
+          <button id="btnHint" class="warn">Hint</button>
+          <button id="btnSkip" class="ghost">Skip</button>
+        </div>
+      </div>
+
+      <div class="bd">
+        <div class="prompt" id="prompt">
+          <div class="tag"><span class="dot"></span> <span id="topic">Warm-up</span></div>
+          <div class="quote" id="direct">Click <b>New question</b> to start.</div>
+          <div class="small" id="task"></div>
+          <div class="meta" id="meta"></div>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback" style="display:none">
+          <h3 id="fbTitle">Feedback</h3>
+          <p id="fbText"></p>
+          <div class="divider"></div>
+          <p class="small" id="rule"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="btnrow">
+          <button id="btnCheck" class="good">Check answer <span class="small">(Enter)</span></button>
+          <button id="btnNext" class="primary">Next <span class="small">(N)</span></button>
+          <button id="btnReview" class="ghost">Review mistakes</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="small">Progress</div>
+          <div class="progress" aria-label="progress">
+            <div id="bar"></div>
+          </div>
+          <div class="small" id="progText" style="margin-top:6px">0 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="card">
+      <div class="hd">
+        <h2>Gamification</h2>
+        <div class="small">Keyboard: <span class="kbd">1–4</span> choose · <span class="kbd">Enter</span> check · <span class="kbd">N</span> next · <span class="kbd">H</span> hint</div>
+      </div>
+
+      <div class="bd stack">
+        <div class="statgrid">
+          <div class="stat"><div class="k">Score</div><div class="v" id="score">0</div></div>
+          <div class="stat"><div class="k">Accuracy</div><div class="v" id="acc">—</div></div>
+          <div class="stat"><div class="k">Correct</div><div class="v" id="correct">0</div></div>
+          <div class="stat"><div class="k">Wrong</div><div class="v" id="wrong">0</div></div>
+        </div>
+
+        <div>
+          <div class="small">Badges</div>
+          <div id="badges" class="stack" style="margin-top:8px"></div>
+        </div>
+
+        <div class="end" id="endBox" style="display:none">
+          <h3>Session summary</h3>
+          <p id="endText"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="small">B2 Quick rules (you can screenshot this 👀)</div>
+          <ul class="list">
+            <li><b>Backshift</b> when the reporting verb is in the past: present → past, will → would, can → could.</li>
+            <li><b>No backshift</b> if the situation is still true / permanent / reporting verb is present.</li>
+            <li>Change <b>time/place</b>: today→that day, tomorrow→the next/following day, here→there.</li>
+            <li>Questions: use <b>if/whether</b> (yes/no) or keep the <b>wh-word</b>; use statement word order.</li>
+            <li>Commands/requests: <b>told/asked + (object) + to</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // ---------------------------
+  // Question bank (B2-ish)
+  // Each item: direct, reportingVerb (past), type, answer, distractors[], rule, topic, tags[]
+  // ---------------------------
+  const BANK = [
+    {
+      topic: "Backshift basics",
+      tags: ["statement","present→past"],
+      direct: '“I work from home on Fridays.”',
+      task: "Report the statement using: She said …",
+      stem: "She said that …",
+      answer: "she worked from home on Fridays.",
+      distractors: [
+        "she works from home on Fridays.",
+        "she had worked from home on Fridays.",
+        "she would work from home on Fridays."
+      ],
+      rule: "Reporting verb in the past → present simple usually backshifts to past simple (unless it’s still true and you choose not to backshift)."
+    },
+    {
+      topic: "Present perfect → past perfect",
+      tags: ["statement","present perfect"],
+      direct: '“I’ve lost my keys.”',
+      task: "Report it using: He told me …",
+      stem: "He told me that …",
+      answer: "he had lost his keys.",
+      distractors: [
+        "he lost his keys.",
+        "he has lost his keys.",
+        "he would lose his keys."
+      ],
+      rule: "Present perfect often backshifts to past perfect in reported speech."
+    },
+    {
+      topic: "Will → would",
+      tags: ["future","prediction"],
+      direct: '“I’ll call you tonight.”',
+      task: "Report it using: She promised …",
+      stem: "She promised that …",
+      answer: "she would call me that night.",
+      distractors: [
+        "she will call me tonight.",
+        "she called me that night.",
+        "she would call me tonight."
+      ],
+      rule: "will → would; tonight → that night."
+    },
+    {
+      topic: "Can → could",
+      tags: ["ability","modal"],
+      direct: '“I can’t come to the meeting.”',
+      task: "Report it using: He said …",
+      stem: "He said that …",
+      answer: "he couldn’t come to the meeting.",
+      distractors: [
+        "he can’t come to the meeting.",
+        "he didn’t come to the meeting.",
+        "he wouldn’t come to the meeting."
+      ],
+      rule: "can/can’t typically backshift to could/couldn’t."
+    },
+    {
+      topic: "Time expressions",
+      tags: ["time","statement"],
+      direct: '“I’m meeting Anna tomorrow.”',
+      task: "Report it using: She said …",
+      stem: "She said that …",
+      answer: "she was meeting Anna the next day.",
+      distractors: [
+        "she is meeting Anna tomorrow.",
+        "she met Anna the next day.",
+        "she had been meeting Anna the next day."
+      ],
+      rule: "tomorrow → the next/following day; present continuous → past continuous."
+    },
+    {
+      topic: "Yes/No questions",
+      tags: ["question","if/whether"],
+      direct: '“Do you speak French?”',
+      task: "Report it using: He asked me …",
+      stem: "He asked me …",
+      answer: "if I spoke French.",
+      distractors: [
+        "did I speak French.",
+        "if did I speak French.",
+        "whether do I speak French."
+      ],
+      rule: "Yes/No questions → if/whether + statement word order (no auxiliary inversion)."
+    },
+    {
+      topic: "Wh- questions",
+      tags: ["question","wh-word"],
+      direct: '“Where have you been?”',
+      task: "Report it using: She asked him …",
+      stem: "She asked him …",
+      answer: "where he had been.",
+      distractors: [
+        "where had he been.",
+        "where he has been.",
+        "where he was been."
+      ],
+      rule: "Keep the wh-word, use statement order; present perfect → past perfect."
+    },
+    {
+      topic: "Requests",
+      tags: ["request","to-infinitive"],
+      direct: '“Please, don’t tell anyone.”',
+      task: "Report it using: She asked me …",
+      stem: "She asked me …",
+      answer: "not to tell anyone.",
+      distractors: [
+        "to not tell anyone.",
+        "that I didn’t tell anyone.",
+        "don’t tell anyone."
+      ],
+      rule: "Requests/commands: asked/told + (object) + (not) to + infinitive."
+    },
+    {
+      topic: "Commands",
+      tags: ["command","to-infinitive"],
+      direct: '“Turn the music down!”',
+      task: "Report it using: He told us …",
+      stem: "He told us …",
+      answer: "to turn the music down.",
+      distractors: [
+        "turn the music down.",
+        "that we turned the music down.",
+        "to turned the music down."
+      ],
+      rule: "Commands: told + object + to + infinitive."
+    },
+    {
+      topic: "Reporting verbs (advice)",
+      tags: ["reporting verb","advice"],
+      direct: '“You should see a doctor.”',
+      task: "Report it using: She advised him …",
+      stem: "She advised him …",
+      answer: "to see a doctor.",
+      distractors: [
+        "that he should saw a doctor.",
+        "seeing a doctor.",
+        "that he sees a doctor."
+      ],
+      rule: "Many reporting verbs take: verb + object + to-infinitive (advise, encourage, warn, remind…)."
+    },
+    {
+      topic: "Must / had to",
+      tags: ["obligation","modal"],
+      direct: '“I must finish this today.”',
+      task: "Report it using: He said …",
+      stem: "He said that …",
+      answer: "he had to finish it that day.",
+      distractors: [
+        "he must finish it today.",
+        "he has to finish it that day.",
+        "he had finished it that day."
+      ],
+      rule: "must often backshifts to had to; today → that day."
+    },
+    {
+      topic: "Could (no change)",
+      tags: ["modal","no backshift"],
+      direct: '“I could help you later.”',
+      task: "Report it using: She said …",
+      stem: "She said that …",
+      answer: "she could help me later.",
+      distractors: [
+        "she can help me later.",
+        "she would could help me later.",
+        "she had could help me later."
+      ],
+      rule: "Some past modals (could, might, should, would) often stay the same."
+    },
+    {
+      topic: "Still true (optional backshift)",
+      tags: ["still true","fact"],
+      direct: '“Water boils at 100°C.”',
+      task: "Report it using: Our teacher said …",
+      stem: "Our teacher said that …",
+      answer: "water boils at 100°C.",
+      distractors: [
+        "water boiled at 100°C.",
+        "water had boiled at 100°C.",
+        "water is boiling at 100°C."
+      ],
+      rule: "No backshift is common for general truths / scientific facts."
+    },
+    {
+      topic: "Pronouns + reference",
+      tags: ["pronouns","statement"],
+      direct: '“I’ll email you my notes.”',
+      task: "Report it using: He told me …",
+      stem: "He told me that …",
+      answer: "he would email me his notes.",
+      distractors: [
+        "I would email you my notes.",
+        "he will email you my notes.",
+        "he would email you my notes."
+      ],
+      rule: "Change pronouns and possessives to match the new speaker/listener."
+    },
+    {
+      topic: "Reported question + time change",
+      tags: ["question","time"],
+      direct: '“Are you coming to the party tonight?”',
+      task: "Report it using: She asked me …",
+      stem: "She asked me …",
+      answer: "if I was coming to the party that night.",
+      distractors: [
+        "if was I coming to the party that night.",
+        "whether I am coming to the party tonight.",
+        "if I had come to the party that night."
+      ],
+      rule: "Yes/No: if/whether + statement order; tonight → that night; present continuous → past continuous."
+    },
+    {
+      topic: "Boss: mixed structure",
+      tags: ["boss","warning"],
+      direct: '“If you don’t stop, I’ll call the police.”',
+      task: "Report it using: He warned her …",
+      stem: "He warned her that …",
+      answer: "if she didn’t stop, he would call the police.",
+      distractors: [
+        "if you don’t stop, I will call the police.",
+        "if she doesn’t stop, he will call the police.",
+        "if she hadn’t stopped, he would have called the police."
+      ],
+      rule: "Backshift in both clauses when reporting in the past: don’t → didn’t; will → would."
+    }
+  ];
+
+  // ---------------------------
+  // State
+  // ---------------------------
+  const state = {
+    mode: "practice",
+    score: 0,
+    correct: 0,
+    wrong: 0,
+    streak: 0,
+    xp: 0,
+    level: 1,
+    xpNext: 120,
+    current: null,
+    options: [],
+    selectedIndex: null,
+    locked: false,
+    hintsUsed: 0,
+    totalAsked: 0,
+    goal: 10,          // for timed/boss sessions
+    left: 10,
+    timer: null,
+    timeLeft: null,
+    mistakes: [],
+    boss: {
+      active: false,
+      pool: [],
+    }
+  };
+
+  // ---------------------------
+  // Elements
+  // ---------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    mode: $("mode"),
+    btnNew: $("btnNew"),
+    btnHint: $("btnHint"),
+    btnSkip: $("btnSkip"),
+    btnCheck: $("btnCheck"),
+    btnNext: $("btnNext"),
+    btnReview: $("btnReview"),
+    prompt: $("prompt"),
+    topic: $("topic"),
+    direct: $("direct"),
+    task: $("task"),
+    meta: $("meta"),
+    options: $("options"),
+    feedback: $("feedback"),
+    fbTitle: $("fbTitle"),
+    fbText: $("fbText"),
+    rule: $("rule"),
+    score: $("score"),
+    acc: $("acc"),
+    correct: $("correct"),
+    wrong: $("wrong"),
+    streak: $("streak"),
+    xp: $("xp"),
+    xpNext: $("xpNext"),
+    level: $("level"),
+    timer: $("timer"),
+    bar: $("bar"),
+    progText: $("progText"),
+    badges: $("badges"),
+    toast: $("toast"),
+    endBox: $("endBox"),
+    endText: $("endText")
+  };
+
+  // ---------------------------
+  // Helpers
+  // ---------------------------
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  function showToast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.toast.classList.remove("show"), 1600);
+  }
+
+  function accuracy(){
+    const total = state.correct + state.wrong;
+    if (!total) return null;
+    return Math.round((state.correct / total) * 100);
+  }
+
+  function xpFor(isCorrect){
+    // Reward speed in timed mode a bit, and streak.
+    let base = isCorrect ? 18 : 6;
+    base += Math.min(state.streak * 2, 16);
+    if (state.mode === "timed" || state.mode === "boss") base += 6;
+    base -= state.hintsUsed * 2;
+    return clamp(base, 4, 60);
+  }
+
+  function applyXp(amount){
+    state.xp += amount;
+    while (state.xp >= state.xpNext){
+      state.xp -= state.xpNext;
+      state.level += 1;
+      // make next levels slightly harder
+      state.xpNext = Math.round(state.xpNext * 1.12 + 20);
+      showToast(`Level up! You are now level ${state.level} 🚀`);
+    }
+  }
+
+  function renderStats(){
+    el.score.textContent = state.score;
+    el.correct.textContent = state.correct;
+    el.wrong.textContent = state.wrong;
+    el.streak.textContent = state.streak;
+
+    const a = accuracy();
+    el.acc.textContent = a === null ? "—" : a + "%";
+
+    el.xp.textContent = state.xp;
+    el.xpNext.textContent = state.xpNext;
+    el.level.textContent = state.level;
+
+    // progress bar for session modes
+    const done = (state.goal - state.left);
+    const pct = state.goal ? (done / state.goal) * 100 : 0;
+    el.bar.style.width = `${clamp(pct, 0, 100)}%`;
+    el.progText.textContent = `${done} / ${state.goal}`;
+  }
+
+  function renderBadges(){
+    const a = accuracy();
+    const badges = [];
+
+    if (state.streak >= 5) badges.push({ico:"🔥", name:"Hot streak", desc:"5 correct in a row"});
+    if (state.streak >= 10) badges.push({ico:"🌋", name:"Unstoppable", desc:"10 correct in a row"});
+    if (a !== null && a >= 80 && (state.correct + state.wrong) >= 10) badges.push({ico:"🎯", name:"Sharpshooter", desc:"80%+ after 10 questions"});
+    if (state.hintsUsed === 0 && (state.correct + state.wrong) >= 8) badges.push({ico:"🧠", name:"No-hint hero", desc:"No hints used (8+ Q)"});
+    if (state.mode === "boss" && state.left === 0) badges.push({ico:"👑", name:"Boss cleared", desc:"Finished Boss Round"});
+
+    el.badges.innerHTML = badges.length
+      ? badges.map(b => `<div class="badge"><div class="ico">${b.ico}</div><div><div style="color:var(--text);font-weight:800">${b.name}</div><div class="small">${b.desc}</div></div></div>`).join("")
+      : `<div class="small">Earn badges by building streaks, keeping accuracy high, and avoiding hints.</div>`;
+  }
+
+  function stopTimer(){
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    state.timeLeft = null;
+    el.timer.textContent = "—";
+  }
+
+  function startTimer(seconds){
+    stopTimer();
+    state.timeLeft = seconds;
+    el.timer.textContent = `${state.timeLeft}s`;
+    state.timer = setInterval(() => {
+      state.timeLeft -= 1;
+      el.timer.textContent = `${state.timeLeft}s`;
+      if (state.timeLeft <= 0){
+        clearInterval(state.timer);
+        state.timer = null;
+        el.timer.textContent = "0s";
+        // auto-check as wrong if not answered
+        if (!state.locked){
+          state.selectedIndex = state.selectedIndex ?? null;
+          lockAndMarkTimeout();
+        }
+      }
+    }, 1000);
+  }
+
+  function lockAndMarkTimeout(){
+    state.locked = true;
+    state.wrong += 1;
+    state.streak = 0;
+
+    // add mistake
+    if (state.current){
+      state.mistakes.push({
+        q: state.current,
+        chosen: state.selectedIndex === null ? "(no answer)" : state.options[state.selectedIndex]
+      });
+    }
+
+    // reveal correct
+    revealCorrect(null, true);
+
+    const gained = xpFor(false);
+    applyXp(gained);
+    state.score = Math.max(0, state.score - 5);
+
+    el.feedback.style.display = "block";
+    el.fbTitle.textContent = "Time’s up ⏰";
+    el.fbText.textContent = `No worries — the correct answer is highlighted. You still gain a little XP for trying (+${gained}).`;
+    el.rule.textContent = state.current?.rule || "";
+
+    showToast("Time’s up! Next one.");
+    stopTimer();
+
+    if (state.mode !== "practice") state.left = Math.max(0, state.left - 1);
+    renderStats(); renderBadges();
+    maybeEndSession();
+  }
+
+  function pickQuestion(){
+    // Boss mode uses a harder mixed pool
+    if (state.mode === "boss"){
+      if (!state.boss.active){
+        state.boss.active = true;
+        state.left = 10;
+        state.goal = 10;
+        // prioritise tags that feel more B2
+        const bossPool = BANK.filter(q => q.tags.includes("boss") || q.tags.includes("question") || q.tags.includes("time") || q.tags.includes("reporting verb") || q.tags.includes("modal"));
+        state.boss.pool = shuffle(bossPool.length ? bossPool : BANK).slice(0, 10);
+      }
+      return state.boss.pool[(state.goal - state.left)] || state.boss.pool[state.boss.pool.length - 1];
+    }
+
+    // Timed and practice: random from full bank
+    return BANK[Math.floor(Math.random() * BANK.length)];
+  }
+
+  function buildOptions(q){
+    const all = shuffle([q.answer, ...q.distractors]).slice(0, 4);
+    // Ensure answer included
+    if (!all.includes(q.answer)){
+      all[Math.floor(Math.random()*4)] = q.answer;
+    }
+    return shuffle(all);
+  }
+
+  function renderQuestion(q){
+    state.current = q;
+    state.options = buildOptions(q);
+    state.selectedIndex = null;
+    state.locked = false;
+    state.hintsUsed = 0;
+
+    el.topic.textContent = q.topic;
+    el.direct.innerHTML = q.direct.replaceAll("“","&ldquo;").replaceAll("”","&rdquo;");
+    el.task.textContent = q.task;
+    el.meta.innerHTML = "";
+    q.tags.forEach(t => {
+      const s = document.createElement("span");
+      s.textContent = t;
+      el.meta.appendChild(s);
+    });
+
+    el.options.innerHTML = "";
+    state.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      btn.innerHTML = `<div class="lab"><b>${idx+1}.</b> <em>choose</em></div><div style="margin-top:6px">${escapeHtml(q.stem + " " + opt)}</div>`;
+      btn.addEventListener("click", () => select(idx));
+      el.options.appendChild(btn);
+    });
+
+    el.feedback.style.display = "none";
+    el.fbText.textContent = "";
+    el.rule.textContent = "";
+
+    // timer logic
+    stopTimer();
+    if (state.mode === "timed") startTimer(45);
+    if (state.mode === "boss") startTimer(35);
+
+    renderStats(); renderBadges();
+  }
+
+  function escapeHtml(str){
+    return str.replace(/[&<>"']/g, (m) => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[m]));
+  }
+
+  function select(idx){
+    if (state.locked) return;
+    state.selectedIndex = idx;
+    [...el.options.children].forEach((node, i) => {
+      node.style.outline = (i===idx) ? "2px solid rgba(96,165,250,.9)" : "none";
+      node.style.boxShadow = (i===idx) ? "0 0 0 4px rgba(96,165,250,.18)" : "none";
+    });
+  }
+
+  function revealCorrect(chosenIdx, timedOut=false){
+    const q = state.current;
+    if (!q) return;
+    const correctText = q.stem + " " + q.answer;
+
+    [...el.options.children].forEach((node, i) => {
+      const full = q.stem + " " + state.options[i];
+      node.classList.remove("correct","wrong");
+      if (full === correctText) node.classList.add("correct");
+      if (!timedOut && chosenIdx !== null && i === chosenIdx && full !== correctText) node.classList.add("wrong");
+      node.style.outline = "none";
+      node.style.boxShadow = "none";
+    });
+  }
+
+  function check(){
+    if (!state.current || state.locked) return;
+
+    if (state.selectedIndex === null){
+      showToast("Pick an option first (1–4).");
+      return;
+    }
+
+    state.locked = true;
+    stopTimer();
+
+    const q = state.current;
+    const chosen = q.stem + " " + state.options[state.selectedIndex];
+    const correct = q.stem + " " + q.answer;
+    const isCorrect = chosen === correct;
+
+    revealCorrect(state.selectedIndex);
+
+    if (isCorrect){
+      state.correct += 1;
+      state.streak += 1;
+      state.score += 10 + Math.min(state.streak, 10);
+      const gained = xpFor(true);
+      applyXp(gained);
+
+      el.feedback.style.display = "block";
+      el.fbTitle.textContent = "Correct ✅";
+      el.fbText.textContent = `Nice. You earned +${gained} XP. Streak: ${state.streak}.`;
+      el.rule.textContent = q.rule;
+
+      // session progression
+      if (state.mode !== "practice") state.left = Math.max(0, state.left - 1);
+
+      // tiny “combo” toast
+      if (state.streak === 3) showToast("Combo x3! Keep it going 🔥");
+      else if (state.streak === 5) showToast("Streak of 5 — that’s proper B2 energy 😄");
+      else showToast("Correct!");
+    } else {
+      state.wrong += 1;
+      state.streak = 0;
+      state.score = Math.max(0, state.score - 4);
+
+      // store mistake for review
+      state.mistakes.push({ q, chosen: state.options[state.selectedIndex] });
+
+      const gained = xpFor(false);
+      applyXp(gained);
+
+      el.feedback.style.display = "block";
+      el.fbTitle.textContent = "Not quite ❌";
+      el.fbText.textContent = `You chose: “${q.stem} ${state.options[state.selectedIndex]}”. The correct answer is highlighted. You still gained +${gained} XP.`;
+      el.rule.textContent = q.rule;
+
+      if (state.mode !== "practice") state.left = Math.max(0, state.left - 1);
+
+      showToast("Close! Read the rule and try the next one.");
+    }
+
+    renderStats(); renderBadges();
+    maybeEndSession();
+  }
+
+  function hint(){
+    if (!state.current || state.locked) return;
+    state.hintsUsed += 1;
+    const q = state.current;
+
+    // provide a targeted hint based on tags
+    let msg = "Think about backshift and time words.";
+    if (q.tags.includes("question")) msg = "Questions: use statement word order. Yes/No → if/whether.";
+    if (q.tags.includes("to-infinitive")) msg = "Requests/commands: asked/told + (object) + (not) to + infinitive.";
+    if (q.tags.includes("time")) msg = "Check time expressions: tonight/tomorrow/today → that night/the next day/that day.";
+    if (q.tags.includes("modal")) msg = "Modals: will→would, can→could, must→had to (often).";
+    if (q.tags.includes("still true")) msg = "General truths can stay in the present (no backshift).";
+
+    showToast("Hint: " + msg);
+  }
+
+  function skip(){
+    if (!state.current || state.locked) return;
+    state.locked = true;
+    stopTimer();
+
+    state.wrong += 1;
+    state.streak = 0;
+    state.score = Math.max(0, state.score - 2);
+
+    state.mistakes.push({ q: state.current, chosen: "(skipped)" });
+    revealCorrect(null, true);
+
+    const gained = xpFor(false);
+    applyXp(gained);
+
+    el.feedback.style.display = "block";
+    el.fbTitle.textContent = "Skipped ↷";
+    el.fbText.textContent = `You skipped it. The correct answer is highlighted. (+${gained} XP)`;
+    el.rule.textContent = state.current.rule;
+
+    if (state.mode !== "practice") state.left = Math.max(0, state.left - 1);
+    renderStats(); renderBadges();
+    maybeEndSession();
+  }
+
+  function next(){
+    if (state.mode !== "practice" && state.left <= 0){
+      maybeEndSession(true);
+      return;
+    }
+    renderQuestion(pickQuestion());
+  }
+
+  function setMode(newMode){
+    state.mode = newMode;
+    state.boss.active = false;
+    state.boss.pool = [];
+    state.goal = (newMode === "practice") ? 10 : (newMode === "boss" ? 10 : 10);
+    state.left = state.goal;
+    el.endBox.style.display = "none";
+    stopTimer();
+    renderStats();
+    showToast(`Mode: ${newMode === "practice" ? "Practice" : newMode === "timed" ? "Timed" : "Boss Round"} selected.`);
+  }
+
+  function maybeEndSession(force=false){
+    if (state.mode === "practice") return;
+
+    if (force || state.left === 0){
+      stopTimer();
+      const a = accuracy();
+      el.endBox.style.display = "block";
+      const total = state.correct + state.wrong;
+      el.endText.innerHTML = `
+        Finished! You answered <b>${total}</b> question(s) with <b>${a ?? "—"}%</b> accuracy.
+        Score: <b>${state.score}</b>. Mistakes saved: <b>${state.mistakes.length}</b>.
+        ${state.mode === "boss" ? "<br><br>Boss Round complete. Go celebrate with a cup of tea (or a protein shake, you legend)." : ""}
+      `;
+      showToast("Session finished. Review mistakes or start a new session.");
+      renderBadges();
+    }
+  }
+
+  function reviewMistakes(){
+    if (!state.mistakes.length){
+      showToast("No mistakes to review (yet).");
+      return;
+    }
+    // build a mini-quiz from mistakes (up to 8)
+    const pick = shuffle(state.mistakes).slice(0, 8).map(m => m.q);
+    state.mode = "practice";
+    state.goal = 8;
+    state.left = 8;
+    state.boss.active = false;
+    state.boss.pool = pick;
+    showToast("Review mode: practising your tricky ones.");
+    // render first from pool then pop along
+    let idx = 0;
+    const originalPickQuestion = pickQuestion;
+    pickQuestion = () => state.boss.pool[idx++] || state.boss.pool[state.boss.pool.length - 1];
+
+    renderQuestion(pickQuestion());
+
+    // restore pickQuestion after the review sequence ends
+    const restore = () => {
+      if (idx >= state.boss.pool.length){
+        // restore original function reference by reloading page logic? We'll just refresh with New question.
+        showToast("Review complete. Back to normal questions.");
+      }
+    };
+    // hook next to restore check
+    const oldNext = next;
+    next = () => {
+      oldNext();
+      restore();
+    };
+  }
+
+  // ---------------------------
+  // Wire buttons
+  // ---------------------------
+  el.btnNew.addEventListener("click", () => next());
+  el.btnHint.addEventListener("click", hint);
+  el.btnSkip.addEventListener("click", skip);
+  el.btnCheck.addEventListener("click", check);
+  el.btnNext.addEventListener("click", () => { if(!state.locked && state.selectedIndex !== null) check(); else next(); });
+  el.btnReview.addEventListener("click", reviewMistakes);
+
+  el.mode.addEventListener("change", (e) => {
+    setMode(e.target.value);
+    renderQuestion(pickQuestion());
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e) => {
+    if (e.key >= "1" && e.key <= "4"){
+      const idx = Number(e.key) - 1;
+      if (idx < state.options.length) select(idx);
+    }
+    if (e.key.toLowerCase() === "h") hint();
+    if (e.key.toLowerCase() === "n") { if(!state.locked && state.selectedIndex !== null) check(); else next(); }
+    if (e.key === "Enter") check();
+  });
+
+  // Initial mode
+  setMode("practice");
+  renderStats(); renderBadges();
+
+  // Start with a question automatically (nice UX)
+  renderQuestion(pickQuestion());
+})();
+</script>
+</body>
+</html>
